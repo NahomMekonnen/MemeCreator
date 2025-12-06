@@ -1,12 +1,14 @@
 package com.example.memecreator.meme_editor.presentation
 
 import androidx.compose.ui.unit.IntSize
+import com.example.memecreator.meme_editor.presentation.components.MemeTextBox
 
 data class MemeEditorState(
     val templateSize: IntSize = IntSize.Zero,
     val isLeavingWithoutSaving: Boolean = false,
     val textBoxInteractionState: TextBoxInteractionState = TextBoxInteractionState.None,
-    val memeText: List<MemeText> = emptyList()
+    val memeTexts: List<MemeText> = listOf(),
+    val hasLeftEditor: Boolean = false
 
 )
 

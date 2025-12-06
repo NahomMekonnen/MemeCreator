@@ -1,0 +1,17 @@
+package com.example.memecreator.meme_editor.presentation.util
+
+import androidx.compose.ui.geometry.Offset
+import com.example.memecreator.meme_editor.presentation.MemeText
+
+data class ScaledMemeText(
+    val text: String,
+    val scaledOffset: Offset,
+    val scaledFontSizePx: Float,
+    val strokeWidth: Float,
+    val constraintWidth: Int,
+    val textPaddingX:Float,
+    val textPaddingY: Float,
+    val scale: Float,
+    val rotation: Float,
+    val originalText: MemeText
+)

@@ -3,15 +3,18 @@ package com.example.memecreator.meme_editor.presentation
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowLeft
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowDpSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,7 +25,6 @@ import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.memecreator.core.presentation.MemeTemplate
 import com.example.memecreator.core.theme.MemeCreatorTheme
@@ -30,7 +32,6 @@ import com.example.memecreator.meme_editor.presentation.components.BottomBar
 import com.example.memecreator.meme_editor.presentation.components.ConfirmationDialog
 import com.example.memecreator.meme_editor.presentation.components.ConfirmationDialogConfig
 import com.example.memecreator.meme_editor.presentation.components.DraggableContainer
-import com.example.memecreator.meme_editor.presentation.components.MemeTextBox
 import memecreator.composeapp.generated.resources.Res
 import memecreator.composeapp.generated.resources.cancel
 import memecreator.composeapp.generated.resources.leave
@@ -65,7 +66,7 @@ fun MemeEditorRoot(
 
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun MemeEditorScreen(
     template: MemeTemplate,
@@ -109,16 +110,25 @@ fun MemeEditorScreen(
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center
             ){
+
+                val windowSize = currentWindowDpSize()
+
                 Box  {
                     Image(
                         painter = painterResource(template.drawable),
                         contentDescription = null,
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .then(
+                                if (windowSize.width > windowSize.height) {
+                                    Modifier.fillMaxHeight()
+                                } else Modifier.fillMaxWidth()
+                            )
                             .onSizeChanged {
                                 onAction(MemeEditorAction.OnContainerSizeChange(it))
                             },
-                        contentScale = ContentScale.FillWidth
+                        contentScale = if (windowSize.width > windowSize.height) {
+                            ContentScale.FillHeight
+                        } else ContentScale.FillWidth
                     )
 
                     DraggableContainer(
@@ -157,7 +167,7 @@ fun MemeEditorScreen(
                         .align(Alignment.TopStart)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowLeft,
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back"
                     )
                 }
